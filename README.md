@@ -82,11 +82,16 @@ Superintendencia de Competencia (Competition Agency)| *La Libertad, El Salvador*
 
 ## Research and academic projects
 
-**Double Machine Learning for Panel Data: Application to R&D Investment (Master Thesis)**
+**What Drives Corporate R&D Investment? Double Machine Learning for Panel Data (Master Thesis, grade 1.0)**
 
-_Abstract:_ Research and development (R&D) is a crucial element for boosting firm innovation, productivity, and long-run competitiveness, but its level often depends on firm characteristics. This thesis estimates the causal effect of three financial ratios- Return-on-Assets (ROA), leverage, and the Market-to-Book (M/B) ratio- on R&D intensity. To do so, the analysis uses a balanced panel of 331 firms from Compustat Fundamental Annuals database (1980–2019), and applies Double Machine Learning (DML) method -via LASSO and XGBoost- adapted for panels: Correlated Random Effects (CRE), First-Difference (FD), and Neighbours-Leave-Out (NLO) cross-fitting. The results show a modest impact of these ratios: ROA tends to have a negative effect that is more stable under XGBoost but becomes statistically insignificant in joint models; leverage has a negative impact that is stable across learners; and the M/B ratio shows a small positive effect that fades once interactions of order greater than two are allowed. In sum, the findings indicate that leverage is the most stable factor among the different DML variants. However, its magnitude is weak and, like the other proposed drivers, its statistical significance disappears over time. This confirms a weak dependence in the sample and, therefore, the separation of temporal blocks is viable in firm-level studies.
+Do profitability, debt and market valuation really change how much a company invests in R&D? I estimated these effects with Double Machine Learning, a method that uses machine learning to control for many firm characteristics at once.
 
-[Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Master%20Thesis).
+- **Data:** 331 listed U.S. and Canadian firms, observed every year from 1980 to 2019 (Compustat).
+- **Methods:** LASSO and XGBoost, combined with three panel-data approaches (correlated random effects, first differences and neighbours-leave-out cross-fitting), in R.
+- **Results:** Debt (leverage) shows the most consistent link: more indebted firms tend to invest slightly less in R&D. The effects of profitability and market valuation are weaker and depend on the model.
+- **Takeaway:** All estimated effects are small, and most are no longer significant after five years.
+
+[Code and results](https://github.com/fclopezc/portfolio/tree/main/codes/Master%20Thesis)
 
 **Effects of tourism on income and education in the youth population: the case of El Salvador**
 
