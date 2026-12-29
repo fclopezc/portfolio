@@ -27,7 +27,7 @@ Code and results from my projects in causal machine learning, quantitative finan
 
 | Project | Content |
 |---|---|
-| [Predictive analytics](codes/predictive-analytics) | Assignments from my Postgraduate Diploma in Data Science |
+| [Predictive analytics](codes/predictive-analytics) | Assignments from my Postgraduate Program in Analytics for Data Science |
 | [Used cars](codes/used-cars) | Guided exercise on price regression, from data cleaning to modeling |
 
 ## Use of AI
