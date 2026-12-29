@@ -25,9 +25,11 @@ h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-
 .hero p{font-size:clamp(18px,1.7vw,21px);max-width:36em;margin-top:22px}
 .hero .role{font-size:clamp(23px,2.6vw,32px);line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--accent);margin-top:16px}
 .hero img{display:block;width:100%;height:auto;max-width:394px;aspect-ratio:1;justify-self:end;align-self:end}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.links a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:500}
-.links a:first-child{background:var(--ink);color:var(--bg)}.links a:hover{border-color:var(--accent);background:var(--accent);color:var(--on)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.links>a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:500}
+.links>a:first-child{background:var(--ink);color:var(--bg)}.links>a:hover{border-color:var(--accent);background:var(--accent);color:var(--on)}
+.profiles{display:flex;gap:20px;margin-left:8px}.profiles a{color:var(--ink);font-weight:500;padding-block:10px;text-decoration-thickness:1px}.profiles a:hover{color:var(--accent)}
+@media(max-width:1180px){.profiles{flex-basis:100%;margin-left:0}}
 
 section{padding-block:clamp(52px,7vw,96px)}
 section+section{border-top:1px solid var(--line)}
