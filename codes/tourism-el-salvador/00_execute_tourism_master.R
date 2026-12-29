@@ -31,7 +31,7 @@ MAINNAME <- substr(MAINNAME,1,nchar(MAINNAME)-2) #cut off .R
 
 HOME <- choose.dir() # This will display a command where you can select the path to 'projects' dir
 # However if you wish, just change the dir below to adapt to your own projects dir
-#HOME <- "C:/Users/frank/OneDrive - Escuela Superior de Economia y Negocios/3. WS 2024/AppMacro/projects" #here: path to 'projects' dir 
+#HOME <- "path/to/projects" #here: path to 'projects' dir 
 DO <- paste0(HOME,"/project_tourism/c_program/") #here: path to folder with R.code
 
 

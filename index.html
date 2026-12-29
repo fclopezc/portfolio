@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franklin López | Economist and data scientist</title>
+<meta name="description" content="Economist and data scientist working on pricing, markets and forecasting. Projects in causal machine learning, portfolio optimization and macroeconomic forecasting.">
+<link rel="canonical" href="https://fclopezc.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Franklin López | Economist and data scientist">
+<meta property="og:description" content="Projects in causal machine learning, portfolio optimization and macroeconomic forecasting.">
+<meta property="og:url" content="https://fclopezc.github.io/portfolio/">
+<meta property="og:image" content="https://fclopezc.github.io/portfolio/assets/franklin-lopez.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141d31'/%3E%3Cpath d='M9 26C9 14 14 9 25 7' fill='none' stroke='%238ea6ff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="name" href="#main">Franklin López</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<div class="text">
+<h1>Franklin López, economist and data scientist</h1>
+<p>I combine machine learning, econometrics and market intelligence to turn complex data into better commercial decisions. I currently work at ZopaAI on data-driven solutions for smarter B2B negotiations, with a focus on price effects.</p>
+<div class="links"><a href="#projects">See projects</a><a href="https://www.linkedin.com/in/franklinlopezc">LinkedIn</a><a href="https://github.com/fclopezc/portfolio">GitHub</a><a href="https://www.credly.com/users/franklinlopezc">Certifications</a></div>
+</div>
+<img src="assets/franklin-lopez.jpg" width="394" height="394" alt="Portrait of Franklin López">
+</div></div>
+
+<section id="projects"><div class="wrap">
+<h2>How much return is a little more risk worth?</h2>
+<p class="lead">My portfolio optimizer finds the least risky mix of five US-listed funds for each level of return. Move the slider to see the mix change.</p>
+<div class="study">
+<figure><svg id="chart" role="img" aria-label="Efficient frontier: volatility against yearly return for the optimized portfolios and the five individual funds"></svg></figure>
+<div>
+<dl class="big"><div><dt>Return</dt><dd id="ret"></dd></div><div><dt>Volatility</dt><dd id="vol"></dd></div><div><dt>Sharpe ratio</dt><dd id="shp"></dd></div></dl>
+<label for="target">Return you want per year</label><input id="target" type="range" min="0" max="1" value="0">
+<div id="mix"></div>
+</div></div>
+<p class="note">Past data from November 2021 to November 2026, without short selling, with a 3% risk-free rate. These are in-sample estimates, not a forecast or investment advice. The slider starts at the best Sharpe ratio. <a href="https://github.com/fclopezc/portfolio/tree/main/codes/portfolio-optimization">See the notebook</a></p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Research</h2>
+<div class="research">
+<article><h3>What drives corporate R&amp;D investment?</h3><p class="meta">Master thesis, LMU Munich, grade 1.0</p>
+<p class="find">More indebted firms tend to invest slightly less in R&amp;D. Profitability and market valuation matter less, and their effect depends on the model.</p>
+<p>Double Machine Learning on 331 listed U.S. and Canadian firms, 1980 to 2019, with LASSO and XGBoost. All effects are small, and most are no longer significant after five years.</p>
+<p class="meta">R, causal machine learning, panel data</p><a class="go" href="https://github.com/fclopezc/portfolio/tree/main/codes/master-thesis">Thesis code and results</a></article>
+<article><h3>Does tourism growth benefit young people?</h3><p class="meta">Evidence from El Salvador</p>
+<p class="find">The estimates suggest a positive effect on per capita income, but no effect on education.</p>
+<p>Difference-in-differences after propensity score matching, on national household surveys from 2015 to 2023, for people aged 18 to 24. Includes a placebo test on earlier years.</p>
+<p class="meta">R, policy evaluation, survey data</p><a class="go" href="https://github.com/fclopezc/portfolio/tree/main/codes/tourism-el-salvador">Tourism code</a></article>
+<article><h3>Can neural networks predict stock returns?</h3><p class="meta">Seminar project, LMU Munich, 2024</p>
+<p class="find">Neural networks beat linear regression (out-of-sample R² of up to 4.1% against 0.8%), but simpler PLS and PCR models did slightly better still (4.8%).</p>
+<p>The 1,000 largest U.S. stocks each month, tested on 2013 to 2019, following <a href="https://academic.oup.com/rfs/article/33/5/2223/5758276">Gu et al. (2020)</a> and <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3640631">Drobetz and Otto (2021)</a>.</p>
+<p class="meta">Python, TensorFlow, scikit-learn</p><a class="go" href="https://github.com/fclopezc/portfolio/tree/main/codes/neural-networks-asset-pricing">Asset pricing code</a></article>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Notebooks and practice</h2>
+<ul class="rows">
+<li><h3>Macroeconomic forecasting</h3><p>Four models for US GDP growth, compared with recursive out-of-sample forecasts. Random forest did not beat a simple AR(2) at any horizon from one to four quarters.</p><a href="https://github.com/fclopezc/portfolio/tree/main/codes/macroeconomic-forecasting">Forecasting notebooks</a></li>
+<li><h3>Financial markets</h3><p>Returns, asset classes, volatility and tail risk with market data, including expected shortfall, Monte Carlo simulation and stress testing.</p><a href="https://github.com/fclopezc/portfolio/tree/main/codes/financial-markets">Markets notebooks</a></li>
+<li><h3>Time series analysis</h3><p>From decomposition, filters and random walks to stationarity, ARMA processes and the Wold decomposition.</p><a href="https://github.com/fclopezc/portfolio/tree/main/codes/time-series">Time series notebooks</a></li>
+<li><h3>Predictive analytics</h3><p>Assignments from my Postgraduate Diploma in Data Science (2022 to 2023): data mining, predictive and financial-risk modeling, and neural networks.</p><a href="https://github.com/fclopezc/portfolio/tree/main/codes/predictive-analytics">Diploma assignments</a></li>
+<li><h3>Used car prices</h3><p>A guided exercise from data cleaning to linear, multiple and polynomial regression.</p><a href="https://github.com/fclopezc/portfolio/tree/main/codes/used-cars">Used cars notebooks</a></li>
+</ul></div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<article class="job"><p class="when">Jan 2026 to present</p><div><h3>Data Scientist, Product Development</h3><p class="org">ZopaAI, Saarbrücken, Germany</p>
+<ul><li>Develop buyer profiles from demand patterns and buyer behavior, with a focus on price sensitivity.</li><li>Integrate financial market indicators and macroeconomic intelligence, including country risk, logistics and trade profiles, into the inputs that support negotiations.</li><li>Maintain and optimize data structures and storage workflows, and automate data extraction from multiple sources.</li><li>Design and implement dashboards, both backend and frontend.</li></ul></div></article>
+<article class="job"><p class="when">Mar to Sep 2025</p><div><h3>Intern, Performance and Financial Management</h3><p class="org">MINI, BMW Group, Munich, Germany</p>
+<ul><li>Automated KPI reports and financial dashboards, cutting the monthly time spent on manual reporting by 80%.</li><li>Estimated cross-price elasticities across markets to measure competitive pressure and identify key competitors.</li></ul>
+<details><summary>More about this role</summary><ul><li>Built interactive dashboards in SAP Analytics for Office to track sales, market performance and competitors for weekly and monthly management meetings.</li><li>Applied SARIMA models to sales forecasting and market risk assessment.</li><li>Developed data pipelines that integrate structured and unstructured data.</li></ul></details></div></article>
+<article class="job"><p class="when">Jul 2022 to Sep 2023</p><div><h3>Associate Economist, Antitrust</h3><p class="org">Superintendencia de Competencia (competition agency), El Salvador</p>
+<ul><li>Developed Power BI dashboards that alert regulators to potential collusion or market failures.</li><li>Ran time series and cointegration analyses on sales data to identify unjustified price increases, as evidence for regulatory action.</li></ul>
+<details><summary>More about this role</summary><ul><li>Automated reporting processes with VBA for team members with varying technical backgrounds.</li><li>Led data-driven monitoring of associations and public bidding, informing regulatory recommendations.</li></ul></details></div></article>
+<article class="job"><p class="when">Oct 2020 to Jul 2022</p><div><h3>Junior Economist, Mergers and Acquisitions</h3><p class="org">Superintendencia de Competencia (competition agency), El Salvador</p>
+<ul><li>Evaluated merger impacts by estimating cross-price elasticities with the Almost Ideal Demand System model.</li><li>Forecasted sales and investment after mergers with SARIMA models in R.</li></ul>
+<details><summary>More about this role</summary><ul><li>Structured datasets from multiple market participants through SQL.</li><li>Performed cash-flow and CAPEX analyses to assess divestment strategies.</li><li>Automated data collection and processing for faster merger assessments.</li></ul></details></div></article>
+</div></section>
+
+<section id="education"><div class="wrap two">
+<div><h2>Education</h2><div class="edu">
+<div><h3>Master of Science in Economics</h3><p>Ludwig-Maximilians-Universität (LMU), Munich<br>Oct 2023 to Sep 2025, graduated with distinction</p></div>
+<div><h3>Postgraduate Diploma in Data Science</h3><p>Statistics Institute<br>Jul 2022 to Jun 2023</p></div>
+<div><h3>Bachelor in Economics and Business</h3><p>Escuela Superior de Economía y Negocios (ESEN), El Salvador<br>Jan 2015 to Jan 2020</p></div></div></div>
+<div><h2>Skills</h2><dl class="skills">
+<dt>Modeling</dt><dd>Machine learning, applied econometrics, time-series forecasting</dd>
+<dt>Analysis</dt><dd>R, Python, Stata</dd>
+<dt>Visualization</dt><dd>Power BI, DAX, Tableau</dd>
+<dt>Databases</dt><dd>SQL, SAP Analytics for Office</dd>
+<dt>Automation</dt><dd>Excel VBA, Power Apps, Microsoft Office</dd></dl></div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<div><h2>Get in touch</h2><div class="l"><a href="https://www.linkedin.com/in/franklinlopezc">Message me on LinkedIn</a><a href="https://github.com/fclopezc/portfolio">All code on GitHub</a></div></div>
+<p class="ai">Use of AI: I used Claude (Anthropic) to organize this repository, design this website, edit its texts and prepare some of the figures. The research, results and interpretation are my own work.</p>
+</div></footer>
+<script src="assets/frontier.js"></script>
+</body>
+</html>
