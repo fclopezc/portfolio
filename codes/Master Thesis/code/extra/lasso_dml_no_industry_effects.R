@@ -1,0 +1,196 @@
+# CLEANING CONSOLE ####
+cat("/014")
+rm(list = setdiff(ls(),c("DML_Theo")))
+gc()
+
+# 0. General ####
+
+## 0.1 LOADING LIBRARIES ####
+source("code/00_libraries.R")
+future::plan("multisession", workers = availableCores() - 1)
+
+
+## 0.2 LOADING DATASET WITH VARIABLES
+
+df <- readRDS("data/temp/Sample_1.rds")
+plm::is.pbalanced(df) # check the datastill balance
+
+# Remove the other options of Y
+df <- df %>% select(-matches("RD_to_Sales|Log_RD"))
+
+# Remove the Fixed effects
+
+df <- df %>% select(-sic)
+
+
+## 0.3 Parameters for theoretical lambdas
+inds_train<-(1:dim(df)[1])
+
+n_items<-length(unique(df$gvkey)) # Number of firms
+
+# Set the lambdas for nuisance functions
+lambda.treat=2*(log(length(inds_train)))^(3/2)/sqrt(length(inds_train))
+lambda.outcome=0.05*(log(length(inds_train)))^(3/2)/sqrt(length(inds_train))
+
+remove(inds_train);remove(n_items)
+
+set.seed(123)
+
+# Define outcome and covariates
+outcome_var <- "RD_to_Assets"
+exclude_vars <- c("gvkey", "fyear", outcome_var)
+
+# Define treatment variables
+treatments <- c("ROA", "Leverage", "Market_to_Book")
+
+#########################################################+
+# THEORICAL LAMBDA #####
+#########################################################+
+
+# Shared learners
+ml_l <- lrn("regr.glmnet", family = "gaussian", standardize = TRUE,
+            intercept = FALSE, lambda = lambda.outcome)
+
+ml_m <- lrn("regr.glmnet", family = "gaussian", standardize = TRUE,
+            intercept = FALSE, lambda = lambda.treat)
+
+# Store results
+results_list <- list()
+rmse_ml_l <- list()
+rmse_ml_m <- list()
+
+#-------------------------------------------#
+# Loop over each treatment
+#-------------------------------------------#
+for (treat in treatments) {
+  
+  # Define X cols
+  x_cols <- setdiff(names(df), c(exclude_vars, treat))
+  
+  # Create DoubleMLData object
+  dml_data <- DoubleMLData$new(
+    data = as.data.table(df),
+    y_col = outcome_var,
+    d_cols = treat,
+    x_cols = x_cols
+  )
+  
+  # Fit DML model
+  dml_model <- DoubleMLPLR$new(dml_data, ml_l, ml_m, n_folds = 10)
+  dml_model$fit(store_predictions = TRUE)
+  
+  # Compute RMSE of the causal residual regression
+  y <- df[[outcome_var]]
+  d <- df[[treat]]
+  g_hat <- dml_model$predictions$ml_l
+  m_hat <- dml_model$predictions$ml_m
+  
+  rmse_l <- RMSE(g_hat,y)
+  rmse_m <- RMSE(m_hat,d)
+  
+  # Store results
+  results_list[[treat]] <- dml_model$summary()
+  rmse_ml_l[[treat]] <- rmse_l
+  rmse_ml_m[[treat]] <- rmse_m
+}
+
+DML_Theo <- rbind(results_list$ROA,
+                  results_list$Leverage,
+                  results_list$Market_to_Book)
+
+
+
+DML_Theo_rmse_l <- rbind(rmse_ml_l$ROA,
+                         rmse_ml_l$Leverage,
+                         rmse_ml_l$Market_to_Book)
+
+DML_Theo_rmse_m <- rbind(rmse_ml_m$ROA,
+                         rmse_ml_m$Leverage,
+                         rmse_ml_m$Market_to_Book)
+
+colnames(DML_Theo_rmse_l) <- c("RMSE_l")
+colnames(DML_Theo_rmse_m) <- c("RMSE_m")
+
+DML_Theo <- cbind(DML_Theo,DML_Theo_rmse_l,DML_Theo_rmse_m)
+
+rownames(DML_Theo) <- c("ROA_Theo","Leverage_Theo","MtB_Theo")
+
+
+#########################################################+
+# CV LAMBDA #####
+#########################################################+
+
+# Shared learners
+ml_l = lrn("regr.cv_glmnet",family = "gaussian",standardize = TRUE,intercept = FALSE, 
+           s="lambda.min", nfolds = 10)
+
+ml_m = lrn("regr.cv_glmnet",family = "gaussian",standardize = TRUE,intercept = FALSE, 
+           s="lambda.min",nfolds = 10)
+
+# Store results
+results_list <- list()
+rmse_ml_l <- list()
+rmse_ml_m <- list()
+
+#-------------------------------------------#
+# Loop over each treatment
+#-------------------------------------------#
+for (treat in treatments) {
+  
+  # Define X cols
+  x_cols <- setdiff(names(df), c(exclude_vars, treat))
+  
+  # Create DoubleMLData object
+  dml_data <- DoubleMLData$new(
+    data = as.data.table(df),
+    y_col = outcome_var,
+    d_cols = treat,
+    x_cols = x_cols
+  )
+  
+  # Fit DML model
+  dml_model <- DoubleMLPLR$new(dml_data, ml_l, ml_m, n_folds = 10)
+  dml_model$fit(store_predictions = TRUE)
+  
+  # Compute RMSE of the causal residual regression
+  y <- df[[outcome_var]]
+  d <- df[[treat]]
+  g_hat <- dml_model$predictions$ml_l
+  m_hat <- dml_model$predictions$ml_m
+  
+  rmse_l <- RMSE(g_hat,y)
+  rmse_m <- RMSE(m_hat,d)
+  
+  # Store results
+  results_list[[treat]] <- dml_model$summary()
+  rmse_ml_l[[treat]] <- rmse_l
+  rmse_ml_m[[treat]] <- rmse_m
+}
+
+DML_CV <- rbind(results_list$ROA,
+                  results_list$Leverage,
+                  results_list$Market_to_Book)
+
+
+
+DML_CV_rmse_l <- rbind(rmse_ml_l$ROA,
+                         rmse_ml_l$Leverage,
+                         rmse_ml_l$Market_to_Book)
+
+DML_CV_rmse_m <- rbind(rmse_ml_m$ROA,
+                         rmse_ml_m$Leverage,
+                         rmse_ml_m$Market_to_Book)
+
+colnames(DML_CV_rmse_l) <- c("RMSE_l")
+colnames(DML_CV_rmse_m) <- c("RMSE_m")
+
+DML_CV <- cbind(DML_CV,DML_CV_rmse_l,DML_CV_rmse_m)
+
+##############################################################################+
+# A. MERGE RESULTS ############################################################
+
+results <- rbind(DML_Theo,DML_CV)
+
+write.csv(results, "results/extra/lasso_dml_no_industry_effects.csv")
+
+

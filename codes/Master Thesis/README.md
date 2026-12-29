@@ -4,6 +4,8 @@ Code and results of my Master's thesis in Economics at LMU Munich (August 2025).
 
 ## Main findings
 
+![Estimated effect of leverage on R&D intensity, by method](results/leverage_effect.png)
+
 - **Leverage** has the most consistent effect: small and negative. It is significant in most XGBoost specifications. With LASSO, it is significant with a theoretical penalty but not when the penalty is chosen by cross-validation.
 - **ROA** tends to have a negative effect, but it is mostly not significant once the three ratios are estimated jointly.
 - **Market-to-book** has a positive effect close to zero that depends on the specification.
@@ -11,35 +13,35 @@ Code and results of my Master's thesis in Economics at LMU Munich (August 2025).
 
 ## Structure
 
+Each results table has the same name as the script that creates it. For example, `code/02_individual_effects/lasso_dml.R` creates `results/02_individual_effects/lasso_dml.csv`.
+
 | Folder | Content |
 | --- | --- |
-| `1_Codes/0_Libraries.R` | R packages used by all scripts |
-| `1_Codes/1_Data_Cleaning` | Sample selection, variables, lags and interactions |
-| `1_Codes/2_Individual_LASSO`, `3_Individual_XGBoost` | Effect of each ratio on its own |
-| `1_Codes/4_Joint_LASSO`, `5_Joint_XGBoost` | The three ratios together, with and without interactions |
-| `1_Codes/6_Lag_LASSO`, `7_Lag_XGBoost` | Effects with a five-year lag |
-| `2_Results` | Estimates, standard errors and prediction errors (CSV) |
+| `code/01_data` | Sample selection, variables, lags and interactions |
+| `02_individual_effects` | Effect of each ratio on its own |
+| `03_joint_effects` | The three ratios together, with and without interactions |
+| `04_lagged_effects` | Effects with a five-year lag |
+| `extra` | Additional checks, such as models without industry effects |
 
-File names show the method:
+File names combine the learner (`lasso` or `xgb`) and the method:
 
-- **DML:** standard Double Machine Learning, used as the benchmark
-- **CRE:** correlated random effects
-- **FD:** first differences
-- **NLO:** neighbours-leave-out cross-fitting
+- **dml:** standard Double Machine Learning, used as the benchmark
+- **cre:** correlated random effects
+- **fd:** first differences
+- **nlo:** neighbours-leave-out cross-fitting
 
-`Theo` and `CV` refer to the LASSO penalty (theoretical or cross-validated), and `100`, `300` and `500` to the number of XGBoost trees.
+`theoretical` and `cv` refer to the LASSO penalty (theoretical or cross-validated), and `100`, `300` and `500` to the number of XGBoost trees.
 
 ## Data and replication
 
 The firm data come from Compustat Fundamentals Annual, which requires a licence, so they are **not included** here. The results contain only aggregate estimates.
 
-To run the code with your own Compustat access, use a project folder with this layout:
+The figure can be reproduced without the data, by running `code/05_leverage_figure.R`. To run the full analysis with your own Compustat access:
 
-- `a_microdata/Compustat_AF.csv`: the raw data (also create `a_microdata/temp/`)
-- `c_code/`: the content of `1_Codes`
-- `e_drafts/results/`: with the subfolders `LASSO`, `XGB`, `Lag5/LASSO` and `Lag5/XGB`
-
-Run `0_Libraries.R` first, then the scripts in `1_Data_Cleaning` in numerical order, and then any estimation script.
+1. Create the folders `data/` and `data/temp/`, and save the raw data as `data/Compustat_AF.csv`.
+2. Set this folder (`Master Thesis`) as the working directory in R.
+3. Run `code/00_libraries.R`, then the scripts in `code/01_data` in numerical order.
+4. Run any estimation script.
 
 ## Methods and credits
 

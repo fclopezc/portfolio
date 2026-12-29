@@ -1,0 +1,100 @@
+---
+title: "Initial exercises"
+author: "Franklin López"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_knit$set(root.dir = "../..") # the Master Thesis folder
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r Libraries, message=FALSE, warning=FALSE}
+source("code/00_libraries.R")
+```
+
+```{r Load dataset, echo=FALSE, message=FALSE, warning=FALSE}
+microdf <- read_csv("data/temp/microwd_var.csv")
+microdf <- microdf %>% arrange(gvkey, fyear)
+pdim(microdf)
+```
+# Data preprocesing
+
+```{r Reduced sample}
+#microwd <- microdf[,c(1:3,6,7:17)]
+X<- data.matrix(microwd[,c(6:ncol(microwd)-1)])
+```
+
+## Interactions and non-linear
+
+Interactions
+```{r}
+X_interactions <- model.matrix(~.^2, data = as.data.frame(X))[, -1]
+dim(X_interactions)
+```
+Non-linear
+```{r}
+X_squared <- X^2
+colnames(X_squared) <- paste0(colnames(X_squared), "^2")
+dim(X_squared)
+```
+Binding them
+```{r}
+X <- cbind(X_interactions, X_squared)
+dim(X)
+
+# Creating the complex
+micro_cpx<- cbind(microwd[,c(1:4)],X)
+micro_cpx <- micro_cpx %>% pdata.frame(index = c("gvkey", "fyear"))
+pdim(micro_cpx)
+dim(micro_cpx)
+```
+
+This add the complex version of the subsample. 
+
+## Lag values
+
+Define the variables what will have lagged values
+
+```{r Lag set}
+columns_to_lag <- names(micro_cpx[,-c(1,2)])
+```
+
+Applying the lag periods
+```{r}
+micro_cpx_hd <- micro_cpx %>%
+  arrange(gvkey, fyear) %>%  # Ensure correct ordering
+  group_by(gvkey) %>%
+  mutate(across(all_of(columns_to_lag), 
+         list(
+           lag1 = ~ dplyr::lag(., 1, order_by = fyear),
+           lag2 = ~ dplyr::lag(., 2, order_by = fyear),
+           lag3 = ~ dplyr::lag(., 3, order_by = fyear),
+           lag4 = ~ dplyr::lag(., 4, order_by = fyear),
+           lag5 = ~ dplyr::lag(., 5, order_by = fyear)
+         ), 
+         .names = "{.col}_{.fn}")) %>%
+  ungroup()
+```
+
+
+Taking the years from 1985
+```{r}
+micro_cpx_hd <- micro_cpx_hd %>%
+  mutate(fyear_num = as.numeric(as.character(fyear))) %>%  # Convert factor to numeric
+  filter(fyear_num >= 1985) %>%
+  select(-fyear_num)
+```
+
+The subsample with complex interactions and High dimensional setting has been created
+
+```{r}
+write_csv(micro_cpx_hd, "data/temp/cpx_hd.csv")
+```
+
+
+
+
+
+
