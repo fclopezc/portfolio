@@ -142,3 +142,7 @@ Two notebooks that connect theory with market and macroeconomic data: decomposit
 **Used Cars: What Drives the Price?**
 
 A guided exercise on a public automobile dataset, covering the full workflow: data cleaning, exploratory analysis (correlation and ANOVA), and linear, multiple and polynomial regression with `scikit-learn` and `statsmodels`. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/used-cars)
+
+# Use of AI
+
+I used Claude (Anthropic) to organize this repository, edit its texts and prepare some of the figures. The research, results and interpretation are my own work.

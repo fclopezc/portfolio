@@ -49,3 +49,7 @@ The figure can be reproduced without the data, by running `code/05_leverage_figu
 - Clarke and Polselli (2023): static panels (CRE and FD), through the `XTDML` package
 - Semenova et al. (2023): NLO cross-fitting. The NLO scripts adapt the authors' replication code; the XGBoost version was developed for this thesis.
 - Movaghari et al. (2024): sample selection and variable definitions
+
+## Use of AI
+
+I used Claude (Anthropic) to organize this folder, write this README and prepare the figure from my results tables. The research, estimates and interpretation are my own work.
