@@ -1,4 +1,6 @@
-# Franklin López | Economist and data scientist
+# Franklin Cecilio Lopez Calderon 
+
+**Economist and data scientist**
 
 Code and results from my projects in causal machine learning, quantitative finance and forecasting.
 
@@ -30,4 +32,4 @@ Code and results from my projects in causal machine learning, quantitative finan
 
 ## Use of AI
 
-I used Claude (Anthropic) to organize this repository, design the website, edit its texts and prepare some of the figures. The research, results and interpretation are my own work.
+I used Claude (Anthropic) to organize this repository. The research, results and interpretation are my own work.
