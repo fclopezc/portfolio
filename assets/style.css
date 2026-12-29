@@ -23,6 +23,7 @@ h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:end}
 .hero .text{padding-block:clamp(36px,6vw,84px)}
 .hero p{font-size:clamp(18px,1.7vw,21px);max-width:36em;margin-top:22px}
+.hero .role{font-size:clamp(21px,2.3vw,28px);font-weight:500;margin-top:14px}
 .hero img{display:block;width:100%;height:auto;max-width:394px;aspect-ratio:1;justify-self:end;align-self:end}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .links a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:500}
