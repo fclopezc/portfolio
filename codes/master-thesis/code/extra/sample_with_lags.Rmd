@@ -6,7 +6,7 @@ output: html_document
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_knit$set(root.dir = "../..") # the Master Thesis folder
+knitr::opts_knit$set(root.dir = "../..") # the master-thesis folder
 knitr::opts_chunk$set(echo = TRUE)
 ```
 

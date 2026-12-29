@@ -1,6 +1,6 @@
 # Figure: effect of leverage on R&D intensity, by method.
 # Uses only the tables in results/, so it runs without the Compustat data.
-# Working directory: the "Master Thesis" folder.
+# Working directory: the "master-thesis" folder.
 
 library(ggplot2)
 

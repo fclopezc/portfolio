@@ -91,23 +91,27 @@ Do profitability, debt and market valuation really change how much a company inv
 - **Results:** Debt (leverage) shows the most consistent link: more indebted firms tend to invest slightly less in R&D. The effects of profitability and market valuation are weaker and depend on the model.
 - **Takeaway:** All estimated effects are small, and most are no longer significant after five years.
 
-[Code and results](https://github.com/fclopezc/portfolio/tree/main/codes/Master%20Thesis)
+[Code and results](https://github.com/fclopezc/portfolio/tree/main/codes/master-thesis)
 
-**Effects of tourism on income and education in the youth population: the case of El Salvador**
+**Does Tourism Growth Benefit Young People? Evidence from El Salvador**
 
-In recent years, El Salvador has experienced an increase in its tourism activity. This project seeks to quantify the impacts of this shock on per capita income and years of schooling in the youth population of the departments designated as key for tourism. The databases of the El Salvador [household survey](https://onec.bcr.gob.sv/metadatos/index.php/catalog#_r=&collection=&country=&dtype=7&from=2007&page=1&ps=&sid=&sk=&sort_by=title&sort_order=&to=2020&topic=&view=s&vk=) between 2010 and 2023 were used. 
+El Salvador has seen a strong increase in tourism in recent years. This project asks whether it raised the income and years of schooling of people aged 18 to 24 in the departments designated as key for tourism.
 
-[Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Tourism-Education).
+- **Data:** El Salvador's national [household survey](https://onec.bcr.gob.sv/metadatos/index.php/catalog#_r=&collection=&country=&dtype=7&from=2007&page=1&ps=&sid=&sk=&sort_by=title&sort_order=&to=2020&topic=&view=s&vk=), with the main regressions covering 2015 to 2023.
+- **Methods:** Difference-in-differences after propensity score matching (logit and LASSO), with a placebo test on the years before the change, in R.
+- **Results:** The estimates suggest a positive effect on per capita income, but no effect on education.
 
-- **Results:** The results after applying a LASSO regression suggest a positive effect on the per capita income of young people, however no impact was found at the educational level.
+[Code](https://github.com/fclopezc/portfolio/tree/main/codes/tourism-el-salvador)
 
-**Neural Networks in Asset Pricing (*Aug 2024*)**
+**Can Neural Networks Predict Stock Returns? (*Aug 2024*)**
 
-As part of my master program at LMU, I took the seminar Machine Learning in Econometrics, where I implemented an Asset Pricing analysis using neural networks, based mainly on the work of [Gu et al. (2020)](https://academic.oup.com/rfs/article/33/5/2223/5758276) adding the "dropout" approach suggested by [Drobetz and Otto (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3640631).
+Seminar project at LMU, based on [Gu et al. (2020)](https://academic.oup.com/rfs/article/33/5/2223/5758276) and the "dropout" approach of [Drobetz and Otto (2021)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3640631). It tests whether machine learning still beats linear regression with a smaller sample.
 
-[Folder](https://github.com/fclopezc/portfolio/tree/main/codes/NN-Pricing)
+- **Data:** The 1,000 largest U.S. stocks each month, with firm characteristics and macroeconomic variables. Models are trained on 2001-2008, validated on 2009-2012 and tested on 2013-2019.
+- **Methods:** Linear regression, dimension reduction (PLS and PCR) and neural networks with one to five hidden layers, in Python (scikit-learn and TensorFlow).
+- **Results:** Neural networks predict better than linear regression (out-of-sample R² of up to 4.1%, against 0.8%). The simpler PLS and PCR models do slightly better still (4.8%).
 
-- **Results:** Under certain modifications, the superiority of the state-of-the-art ML models is maintained, even when the subsample size is reduced. 
+[Code](https://github.com/fclopezc/portfolio/tree/main/codes/neural-networks-asset-pricing)
 
 **Postgraduate Diploma in Data Science (*Jul 2022-Jun 2023*)**
 
@@ -117,24 +121,24 @@ Here you will find some assignments related to the courses of this certification
 
 **Portfolio Optimization**
 
-Builds a portfolio optimizer step by step in Python, using five years of daily data for five ETFs (US equities, Treasury bonds and gold). It covers the efficient frontier with and without short selling, the global minimum variance and tangency portfolios, the Capital Allocation Line and an introduction to the CAPM. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Portfolio%20Optimization)
+Builds a portfolio optimizer step by step in Python, using five years of daily data for five ETFs (US equities, Treasury bonds and gold). It covers the efficient frontier with and without short selling, the global minimum variance and tangency portfolios, the Capital Allocation Line and an introduction to the CAPM. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/portfolio-optimization)
 
 - **Results:** In the 2021-2026 sample, the long-only tangency portfolio holds about 55% gold and 45% S&P 500, with a Sharpe ratio of 0.79 (3% risk-free rate). These are in-sample estimates, not a forecast.
 
 **Macroeconomic Forecasting**
 
-Five notebooks that go from preparing a time series to comparing four forecasting models: AR(p), dynamic linear regression, bridge equations (monthly indicators for quarterly GDP) and random forest. The models are compared with recursive out-of-sample forecasts, using RMSE and MAE. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Macroeconomic_forecasting)
+Five notebooks that go from preparing a time series to comparing four forecasting models: AR(p), dynamic linear regression, bridge equations (monthly indicators for quarterly GDP) and random forest. The models are compared with recursive out-of-sample forecasts, using RMSE and MAE. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/macroeconomic-forecasting)
 
 **Financial Markets**
 
-Four notebooks on returns, asset classes, volatility and tail risk, using market data. Topics include the Sharpe ratio, drawdowns, expected shortfall (CVaR), Monte Carlo simulation and stress testing. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Financial%20Markets)
+Four notebooks on returns, asset classes, volatility and tail risk, using market data. Topics include the Sharpe ratio, drawdowns, expected shortfall (CVaR), Monte Carlo simulation and stress testing. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/financial-markets)
 
 **Time Series Analysis**
 
-Two notebooks that connect theory with market and macroeconomic data: decomposition, filters, random walks and benchmark forecasts, followed by stationarity, ARMA processes, ACF/PACF and the Wold decomposition. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Time%20Series)
+Two notebooks that connect theory with market and macroeconomic data: decomposition, filters, random walks and benchmark forecasts, followed by stationarity, ARMA processes, ACF/PACF and the Wold decomposition. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/time-series)
 
 ## Data analysis practice
 
 **Used Cars: What Drives the Price?**
 
-A guided exercise on a public automobile dataset, covering the full workflow: data cleaning, exploratory analysis (correlation and ANOVA), and linear, multiple and polynomial regression with `scikit-learn` and `statsmodels`. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Used%20Cars)
+A guided exercise on a public automobile dataset, covering the full workflow: data cleaning, exploratory analysis (correlation and ANOVA), and linear, multiple and polynomial regression with `scikit-learn` and `statsmodels`. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/used-cars)

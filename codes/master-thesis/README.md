@@ -39,7 +39,7 @@ The firm data come from Compustat Fundamentals Annual, which requires a licence,
 The figure can be reproduced without the data, by running `code/05_leverage_figure.R`. To run the full analysis with your own Compustat access:
 
 1. Create the folders `data/` and `data/temp/`, and save the raw data as `data/Compustat_AF.csv`.
-2. Set this folder (`Master Thesis`) as the working directory in R.
+2. Set this folder (`master-thesis`) as the working directory in R.
 3. Run `code/00_libraries.R`, then the scripts in `code/01_data` in numerical order.
 4. Run any estimation script.
 
