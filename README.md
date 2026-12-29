@@ -1,6 +1,11 @@
-# Economist
+# Economist & Data Scientist
+
+I combine machine learning, econometrics and market intelligence to turn complex data into better commercial decisions. I currently work as a Data Scientist at ZopaAI, where I contribute to data-driven solutions for smarter B2B negotiations, with a focus on price effects.
+
+[LinkedIn](https://www.linkedin.com/in/franklinlopezc) | [Certifications](https://www.credly.com/users/franklinlopezc)
 
 ## Technical skills
+- **Modeling:** Machine learning, applied econometrics, time-series forecasting
 - **Data Analysis:** R, Python, STATA
 - **Visualization:** Power BI, DAX, Tableau
 - **Database Management:** SQL, SAP-AfO
@@ -11,11 +16,27 @@
 
 Ludwig-Maximilians-Universität (LMU)| *Munich, Germany*
 
+- Graduated with distinction.
+
 **Bachelor in Economics and Business (_Jan 2015-Jan2020_)**
 
 Escuela Superior de Economia y Negocios (ESEN)| *La Libertad, El Salvador*
 
 # Professional experience
+
+**Data Scientist at Product Development Team (_Jan 2026- Present_)**
+
+ZopaAI| *Saarbrücken, Germany*
+
+Contributing to data-driven solutions that combine machine learning, market intelligence and economic analysis to support smarter B2B negotiations.
+
+- **AI-powered buyer intelligence:** Analyze demand patterns and buyer behavior to develop buyer profiles, with a focus on price sensitivity and negotiation-relevant insights.
+
+- **Financial and market intelligence:** Integrate financial market indicators and macroeconomic intelligence, including country risk, logistics and trade profiles, into the analytical inputs that support negotiation processes.
+
+- **Data infrastructure and software performance:** Maintain and optimize data structures, storage workflows and computational processes to improve software efficiency and performance, and automate data extraction from multiple sources.
+
+- **Dashboards:** Design and implement dashboards, covering both backend and frontend components.
 
 **Intern at Performance and Financial Management (_Mar 2025- Sep 2025_ )**
 
@@ -31,7 +52,7 @@ MINI – BMW Group| *Munich, Germany*
 
 - Developed data pipelines and manipulated large datasets, integrating structured and unstructured data to streamline reporting and improve data quality.
 
-**Associate economist at Antitrust division (_Jul 2020- Sep 2023_ )**
+**Associate economist at Antitrust division (_Jul 2022- Sep 2023_ )**
 
 Superintendencia de Competencia (Competition Agency)| *La Libertad, El Salvador*
 
@@ -59,6 +80,8 @@ Superintendencia de Competencia (Competition Agency)| *La Libertad, El Salvador*
 
 # Projects
 
+## Research and academic projects
+
 **Double Machine Learning for Panel Data: Application to R&D Investment (Master Thesis)**
 
 _Abstract:_ Research and development (R&D) is a crucial element for boosting firm innovation, productivity, and long-run competitiveness, but its level often depends on firm characteristics. This thesis estimates the causal effect of three financial ratios- Return-on-Assets (ROA), leverage, and the Market-to-Book (M/B) ratio- on R&D intensity. To do so, the analysis uses a balanced panel of 331 firms from Compustat Fundamental Annuals database (1980–2019), and applies Double Machine Learning (DML) method -via LASSO and XGBoost- adapted for panels: Correlated Random Effects (CRE), First-Difference (FD), and Neighbours-Leave-Out (NLO) cross-fitting. The results show a modest impact of these ratios: ROA tends to have a negative effect that is more stable under XGBoost but becomes statistically insignificant in joint models; leverage has a negative impact that is stable across learners; and the M/B ratio shows a small positive effect that fades once interactions of order greater than two are allowed. In sum, the findings indicate that leverage is the most stable factor among the different DML variants. However, its magnitude is weak and, like the other proposed drivers, its statistical significance disappears over time. This confirms a weak dependence in the sample and, therefore, the separation of temporal blocks is viable in firm-level studies.
@@ -84,3 +107,29 @@ As part of my master program at LMU, I took the seminar Machine Learning in Econ
 **Postgraduate Diploma in Data Science (*Jul 2022-Jun 2023*)**
 
 Here you will find some assignments related to the courses of this certification issued by the Statistic Institute (accredited by the American Council on Education). These include topics of: *Data mining, predictive modeling, financial-risk modeling, Artificial Neural Networks and social engineering*. [Link](https://github.com/fclopezc/portfolio/tree/main/codes/predictive-analytics)
+
+## Quantitative finance and forecasting
+
+**Portfolio Optimization**
+
+Builds a portfolio optimizer step by step in Python, using five years of daily data for five ETFs (US equities, Treasury bonds and gold). It covers the efficient frontier with and without short selling, the global minimum variance and tangency portfolios, the Capital Allocation Line and an introduction to the CAPM. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Portfolio%20Optimization)
+
+- **Results:** In the 2021-2026 sample, the long-only tangency portfolio holds about 55% gold and 45% S&P 500, with a Sharpe ratio of 0.79 (3% risk-free rate). These are in-sample estimates, not a forecast.
+
+**Macroeconomic Forecasting**
+
+Five notebooks that go from preparing a time series to comparing four forecasting models: AR(p), dynamic linear regression, bridge equations (monthly indicators for quarterly GDP) and random forest. The models are compared with recursive out-of-sample forecasts, using RMSE and MAE. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Macroeconomic_forecasting)
+
+**Financial Markets**
+
+Four notebooks on returns, asset classes, volatility and tail risk, using market data. Topics include the Sharpe ratio, drawdowns, expected shortfall (CVaR), Monte Carlo simulation and stress testing. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Financial%20Markets)
+
+**Time Series Analysis**
+
+Two notebooks that connect theory with market and macroeconomic data: decomposition, filters, random walks and benchmark forecasts, followed by stationarity, ARMA processes, ACF/PACF and the Wold decomposition. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Time%20Series)
+
+## Data analysis practice
+
+**Used Cars: What Drives the Price?**
+
+A guided exercise on a public automobile dataset, covering the full workflow: data cleaning, exploratory analysis (correlation and ANOVA), and linear, multiple and polynomial regression with `scikit-learn` and `statsmodels`. [Folder](https://github.com/fclopezc/portfolio/tree/main/codes/Used%20Cars)
